@@ -16,7 +16,7 @@ public class UpdateTest extends TestNGCitrusSpringSupport {
 
     @Test(description = "Проверка возможности изменения цвета и высоты уточки")
     @CitrusTest
-    public void successfulUpdateTestOne(@Optional @CitrusResource TestCaseRunner runner) {
+    public void successfulUpdateColorHeight(@Optional @CitrusResource TestCaseRunner runner) {
         createDuck(runner, "yellow", 0.03, "rubber", "quack", "ACTIVE");
         runner.$(
                 http()
@@ -29,9 +29,10 @@ public class UpdateTest extends TestNGCitrusSpringSupport {
         validateResponse(runner, "{\n" + " \"message\": \"Duck with id = ${duckId} is updated\"\n" + "}");
     }
 
+//    Баг: согласно требованиям параметр sound должен оставаться неизменным
     @Test(description = "Проверка возможности изменения цвета и звука уточки")
     @CitrusTest
-    public void successfulUpdateTestTwo(@Optional @CitrusResource TestCaseRunner runner) {
+    public void successfulUpdateColorSound(@Optional @CitrusResource TestCaseRunner runner) {
         createDuck(runner, "yellow", 0.03, "rubber", "quack", "FIXED");
         runner.$(
                 http()

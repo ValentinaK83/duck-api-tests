@@ -15,7 +15,7 @@ public class CreateTest extends TestNGCitrusSpringSupport {
 
     @Test(description = "Создание уточки с material = rubber")
     @CitrusTest
-    public void successfulCreateTestOne(@Optional @CitrusResource TestCaseRunner runner) {
+    public void successfulCreateMaterialRubber(@Optional @CitrusResource TestCaseRunner runner) {
         createDuck(runner, "yellow", 0.03, "rubber", "quack", "FIXED");
         validateResponse(runner, "{\n" +
                 "\"id\": \"" + "@isNumber()@" + "\",\n" +
@@ -28,7 +28,7 @@ public class CreateTest extends TestNGCitrusSpringSupport {
 
     @Test(description = "Создание уточки с material = wood")
     @CitrusTest
-    public void successfulCreateTestTwo(@Optional @CitrusResource TestCaseRunner runner) {
+    public void successfulCreateMaterialWood(@Optional @CitrusResource TestCaseRunner runner) {
         createDuck(runner, "yellow", 0.03, "wood", "quack", "FIXED");
         validateResponse(runner, "{\n" +
                 "\"id\": \"" + "@isNumber()@" + "\",\n" +

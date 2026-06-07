@@ -16,7 +16,7 @@ public class DeleteTest extends TestNGCitrusSpringSupport {
 
     @Test(description = "Проверка удаления уточки")
     @CitrusTest
-    public void successfulDeleteTestOne(@Optional @CitrusResource TestCaseRunner runner) {
+    public void successfulDelete(@Optional @CitrusResource TestCaseRunner runner) {
         createDuck(runner, "yellow", 0.03, "rubber", "quack", "ACTIVE");
         runner.$(
                 http()

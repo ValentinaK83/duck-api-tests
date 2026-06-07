@@ -14,9 +14,10 @@ import static com.consol.citrus.validation.DelegatingPayloadVariableExtractor.Bu
 
 public class SwimTest extends TestNGCitrusSpringSupport {
 
+//    баг: уточка с существующим id не находится
     @Test(description = "Проверка того, что уточка с существующим id поплыла")
     @CitrusTest
-    public void successfulSwimTestOne(@Optional @CitrusResource TestCaseRunner runner) {
+    public void successfulSwimRealId(@Optional @CitrusResource TestCaseRunner runner) {
         createDuck(runner, "yellow", 0.03, "rubber", "quack", "FIXED");
         runner.$(
                 http()
@@ -26,14 +27,14 @@ public class SwimTest extends TestNGCitrusSpringSupport {
                         .message()
                         .extract(fromBody().expression("$.id", "duckId")));
         duckSwim(runner, "${duckId}");
-        validateResponseTestOne(runner, "{\n" + " \"message\": \"I'm swimming\"\n" + "}");
+        validateResponseOk(runner, "{\n" + " \"message\": \"I'm swimming\"\n" + "}");
     }
 
     @Test(description = "Проверка того, что уточка с несуществующим id не поплыла")
     @CitrusTest
-    public void successfulSwimTestTwo(@Optional @CitrusResource TestCaseRunner runner) {
+    public void successfulSwimUnrealId(@Optional @CitrusResource TestCaseRunner runner) {
         duckSwim(runner, "9999");
-        validateResponseTestTwo(runner, "{\n" + " \"message\": \"Paws are not found ((((\"\n" + "}");
+        validateResponseNotFound(runner, "{\n" + " \"message\": \"Paws are not found ((((\"\n" + "}");
     }
 
     public void createDuck(TestCaseRunner runner, String color, double height, String material, String sound, String wingsState) {
@@ -60,7 +61,7 @@ public class SwimTest extends TestNGCitrusSpringSupport {
                         .queryParam("id", id));
     }
 
-    public void validateResponseTestOne(TestCaseRunner runner, String responseMessage) {
+    public void validateResponseOk(TestCaseRunner runner, String responseMessage) {
         runner.$(
                 http()
                         .client("http://localhost:2222")
@@ -71,7 +72,8 @@ public class SwimTest extends TestNGCitrusSpringSupport {
                         .body(responseMessage));
     }
 
-    public void validateResponseTestTwo(TestCaseRunner runner, String responseMessage) {
+
+    public void validateResponseNotFound(TestCaseRunner runner, String responseMessage) {
         runner.$(
                 http()
                         .client("http://localhost:2222")

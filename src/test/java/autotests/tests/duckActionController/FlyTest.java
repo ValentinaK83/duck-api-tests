@@ -14,9 +14,10 @@ import static com.consol.citrus.validation.DelegatingPayloadVariableExtractor.Bu
 
 public class FlyTest extends TestNGCitrusSpringSupport {
 
+//    Баг: согласно требованиям сообщение должно быть следующего содержания:  “I’m flying”
     @Test(description = "Проверка того, что уточка с существующим id с активными крыльями полетит")
     @CitrusTest
-    public void successfulFlyTestOne(@Optional @CitrusResource TestCaseRunner runner) {
+    public void successfulFlyWingsStateActive(@Optional @CitrusResource TestCaseRunner runner) {
         createDuck(runner, "yellow", 0.03, "rubber", "quack", "ACTIVE");
         runner.$(
                 http()
@@ -29,9 +30,10 @@ public class FlyTest extends TestNGCitrusSpringSupport {
         validateResponse(runner, "{\n" + " \"message\": \"I am flying :)\"\n" + "}");
     }
 
+    //    Баг: согласно требованиям сообщение должно быть следующего содержания:  “I can’t fly”
     @Test(description = "Проверка того, что уточка с существующим id со связанными крыльями не может летать")
     @CitrusTest
-    public void successfulFlyTestTwo(@Optional @CitrusResource TestCaseRunner runner) {
+    public void successfulFlyWingsStateFixed(@Optional @CitrusResource TestCaseRunner runner) {
         createDuck(runner, "yellow", 0.03, "rubber", "quack", "FIXED");
         runner.$(
                 http()
@@ -44,9 +46,10 @@ public class FlyTest extends TestNGCitrusSpringSupport {
         validateResponse(runner, "{\n" + " \"message\": \"I can not fly :C\"\n" + "}");
     }
 
+    //    Баг: согласно требованиям у параметра wingsState нет состояния UNDEFINED
     @Test(description = "Проверка того, что у уточки с существующим id с крыльями в неопределенном состоянии крылья не будут обнаружены")
     @CitrusTest
-    public void successfulFlyTestThree(@Optional @CitrusResource TestCaseRunner runner) {
+    public void successfulFlyWingsStateUndefined(@Optional @CitrusResource TestCaseRunner runner) {
         createDuck(runner, "yellow", 0.03, "rubber", "quack", "UNDEFINED");
         runner.$(
                 http()

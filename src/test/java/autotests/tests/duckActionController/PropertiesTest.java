@@ -13,10 +13,11 @@ import static com.consol.citrus.http.actions.HttpActionBuilder.http;
 
 public class PropertiesTest extends TestNGCitrusSpringSupport {
 
+//    Баг: при запросе характеристик уточки высота уточки увеличивается в 100 раз
     @Test(description = "Проверка того, что в БД есть уточка с нечетным id и материалом material = rubber")
     @CitrusTest
-    public void successfulPropertiesTestOne(@Optional @CitrusResource TestCaseRunner runner) {
-        duckProperties(runner, "17");
+    public void successfulPropertiesOddIdMaterialRubber(@Optional @CitrusResource TestCaseRunner runner) {
+        duckProperties(runner, "1");
         validateResponse(runner, "{\n" +
                 "\"color\": \"" + "yellow" + "\",\n" +
                 "\"height\": " + 0.03 + ",\n" +
@@ -25,10 +26,11 @@ public class PropertiesTest extends TestNGCitrusSpringSupport {
                 "\"wingsState\": \"" + "ACTIVE" + "\"\n" + "}");
     }
 
+    //    Баг: при запросе характеристик уточки с четным id характеристики уточки не выводятся
     @Test(description = "Проверка того, что в БД есть уточка с четным id и материалом material = wood")
     @CitrusTest
-    public void successfulPropertiesTestTwo(@Optional @CitrusResource TestCaseRunner runner) {
-        duckProperties(runner, "18");
+    public void successfulPropertiesEvenIdMaterialWood(@Optional @CitrusResource TestCaseRunner runner) {
+        duckProperties(runner, "2");
         validateResponse(runner, "{\n" +
                 "\"color\": \"" + "yellow" + "\",\n" +
                 "\"height\": " + 0.03 + ",\n" +
