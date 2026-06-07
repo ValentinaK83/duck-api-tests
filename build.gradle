@@ -22,6 +22,7 @@ dependencies {
     testImplementation group: 'org.slf4j', name: 'slf4j-reload4j', version: '2.0.7'
     testCompileOnly group: 'org.projectlombok', name: 'lombok', version: '1.18.28'
     testAnnotationProcessor group: 'org.projectlombok', name: 'lombok', version: '1.18.28'
+    implementation files('libs/duck-service-1.0.2.jar')
 }
 
 test {
