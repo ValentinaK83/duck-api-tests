@@ -9,8 +9,10 @@ import com.consol.citrus.testng.spring.TestNGCitrusSpringSupport;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.datasource.SingleConnectionDataSource;
 import org.springframework.test.context.ContextConfiguration;
 
+import static com.consol.citrus.actions.ExecuteSQLAction.Builder.sql;
 import static com.consol.citrus.http.actions.HttpActionBuilder.http;
 import static com.consol.citrus.validation.DelegatingPayloadVariableExtractor.Builder.fromBody;
 
@@ -18,6 +20,12 @@ import static com.consol.citrus.validation.DelegatingPayloadVariableExtractor.Bu
 public class DuckClient extends TestNGCitrusSpringSupport {
     @Autowired
     protected HttpClient duckService;
+    @Autowired
+    protected SingleConnectionDataSource testDb;
+
+    public void updateDatabase(TestCaseRunner runner, String query){
+        runner.$(sql(testDb).statement(query));
+    }
 
     public void createDuck(TestCaseRunner runner, Object userData) {
         String path = "/api/duck/create";

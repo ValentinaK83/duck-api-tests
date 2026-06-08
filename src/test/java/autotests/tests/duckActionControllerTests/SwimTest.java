@@ -15,19 +15,12 @@ public class SwimTest extends SwimClient {
     @Test(description = "Проверка того, что уточка с существующим id поплыла")
     @CitrusTest
     public void successfulSwimRealId(@Optional @CitrusResource TestCaseRunner runner) {
-        DuckProperties properties = new DuckProperties()
-                .color("yellow")
-                .height(0.03)
-                .material("rubber")
-                .sound("quack")
-                .wingsState("FIXED");
-        DuckMessageResponse expectedResponse = new DuckMessageResponse()
-                .message("Paws are not found ((((");
-        createDuck(runner, properties);
-        String id = getDuckId(runner);
+        String id = runner.variable("duckId", "1");
+        String sqlInsert = "insert into duck (id, color, height, material, sound, wings_state)\n" +
+                "values (" + id + ", 'yellow', 0.03, 'rubber', 'quack', 'FIXED');";
+        updateDatabase(runner, sqlInsert);
         duckSwim(runner, id);
-//        validateResponseString(runner, "{\n" + " \"message\": \"Paws are not found ((((\"\n" + "}");
-        validateResponsePayload(runner, expectedResponse);
+        validateResponseString(runner, "{\n" + " \"message\": \"Paws are not found ((((\"\n" + "}");
         duckDelete(runner, id);
     }
 

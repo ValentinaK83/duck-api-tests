@@ -15,19 +15,12 @@ public class FlyTest extends FlyClient {
     @Test(description = "Проверка того, что уточка с существующим id с активными крыльями полетит")
     @CitrusTest
     public void successfulFlyWingsStateActive(@Optional @CitrusResource TestCaseRunner runner) {
-        DuckProperties properties = new DuckProperties()
-                .color("yellow")
-                .height(0.03)
-                .material("rubber")
-                .sound("quack")
-                .wingsState("ACTIVE");
-//        DuckMessageResponse expectedResponse = new DuckMessageResponse()
-//                .message("I am flying :)");
-        createDuck(runner, properties);
-        String id = getDuckId(runner);
+        String id = runner.variable("duckId", "2");
+        String sqlInsert = "insert into duck (id, color, height, material, sound, wings_state)\n" +
+                "values (" + id + ", 'yellow', 0.03, 'rubber', 'quack', 'ACTIVE');";
+        updateDatabase(runner, sqlInsert);
         duckFly(runner, id);
         validateResponseString(runner, "{\n" + " \"message\": \"I am flying :)\"\n" + "}");
-//        validateResponsePayload(runner, expectedResponse);
         duckDelete(runner, id);
     }
 
@@ -35,18 +28,13 @@ public class FlyTest extends FlyClient {
     @Test(description = "Проверка того, что уточка с существующим id со связанными крыльями не может летать")
     @CitrusTest
     public void successfulFlyWingsStateFixed(@Optional @CitrusResource TestCaseRunner runner) {
-        DuckProperties properties = new DuckProperties()
-                .color("yellow")
-                .height(0.03)
-                .material("rubber")
-                .sound("quack")
-                .wingsState("FIXED");
         DuckMessageResponse expectedResponse = new DuckMessageResponse()
                 .message("I can not fly :C");
-        createDuck(runner, properties);
-        String id = getDuckId(runner);
+        String id = runner.variable("duckId", "3");
+        String sqlInsert = "insert into duck (id, color, height, material, sound, wings_state)\n" +
+                "values (" + id + ", 'yellow', 0.03, 'rubber', 'quack', 'FIXED');";
+        updateDatabase(runner, sqlInsert);
         duckFly(runner, id);
-//        validateResponseString(runner, "{\n" + " \"message\": \"I can not fly :C\"\n" + "}");
         validateResponsePayload(runner, expectedResponse);
         duckDelete(runner, id);
     }
@@ -55,19 +43,11 @@ public class FlyTest extends FlyClient {
     @Test(description = "Проверка того, что у уточки с существующим id с крыльями в неопределенном состоянии крылья не будут обнаружены")
     @CitrusTest
     public void successfulFlyWingsStateUndefined(@Optional @CitrusResource TestCaseRunner runner) {
-        DuckProperties properties = new DuckProperties()
-                .color("yellow")
-                .height(0.03)
-                .material("rubber")
-                .sound("quack")
-                .wingsState("UNDEFINED");
-        DuckMessageResponse expectedResponse = new DuckMessageResponse()
-                .message("Wings are not detected :(");
-        createDuck(runner, properties);
-        String id = getDuckId(runner);
+        String id = runner.variable("duckId", "4");
+        String sqlInsert = "insert into duck (id, color, height, material, sound, wings_state)\n" +
+                "values (" + id + ", 'yellow', 0.03, 'rubber', 'quack', 'UNDEFINED');";
+        updateDatabase(runner, sqlInsert);
         duckFly(runner, id);
-//        validateResponseString(runner, "{\n" + " \"message\": \"Wings are not detected :(\"\n" + "}");
-//        validateResponsePayload(runner, expectedResponse);
         validateResponseResources(runner, "flyTest/DuckMessageFlyResponse.json");
         duckDelete(runner, id);
     }
