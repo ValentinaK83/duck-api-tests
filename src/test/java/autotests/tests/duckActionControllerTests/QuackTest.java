@@ -5,20 +5,20 @@ import autotests.payloads.response.DuckSoundResponse;
 import com.consol.citrus.TestCaseRunner;
 import com.consol.citrus.annotations.CitrusResource;
 import com.consol.citrus.annotations.CitrusTest;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
 import org.testng.annotations.Optional;
 import org.testng.annotations.Test;
 
+@Epic("Тесты на duck-action-controller")
+@Feature("Эндпоинт /api/duck/action/quack")
 public class QuackTest extends QuackClient {
 
     //    Баг: параметр repetitionCount – это количество звуков, а не количество повторений, параметр soundCount – это количество повторений
     @Test(description = "Проверка того, что уточка c нечётным id произносит корректный звук")
     @CitrusTest
     public void successfulQuackOddId(@Optional @CitrusResource TestCaseRunner runner) {
-//        DuckSoundResponse expectedResponse = new DuckSoundResponse()
-//                .sound("quack-quack, quack-quack, quack-quack");
-        duckQuack(runner, "1", "2", "3");
-//        validateResponseString(runner, "{\n" + " \"sound\": \"quack-quack, quack-quack, quack-quack\"\n" + "}");
-//        validateResponsePayload(runner, expectedResponse);
+        duckQuack(runner, "25", "2", "3");
         validateResponseResources(runner, "quackTest/DuckCorrectSoundResponse.json");
     }
 
@@ -28,8 +28,7 @@ public class QuackTest extends QuackClient {
     public void successfulQuackEvenId(@Optional @CitrusResource TestCaseRunner runner) {
         DuckSoundResponse expectedResponse = new DuckSoundResponse()
                 .sound("moo-moo-moo, moo-moo-moo");
-        duckQuack(runner, "2", "3", "2");
-//        validateResponseString(runner, "{\n" + " \"sound\": \"moo-moo-moo, moo-moo-moo\"\n" + "}");
+        duckQuack(runner, "26", "3", "2");
         validateResponsePayload(runner, expectedResponse);
     }
 }

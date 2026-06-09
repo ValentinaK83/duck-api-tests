@@ -6,6 +6,7 @@ import com.consol.citrus.http.client.HttpClient;
 import com.consol.citrus.message.MessageType;
 import com.consol.citrus.message.builder.ObjectMappingPayloadBuilder;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import io.qameta.allure.Step;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.HttpStatus;
@@ -20,6 +21,7 @@ public class DeleteClient extends DuckClient {
     @Autowired
     protected HttpClient duckService;
 
+    @Step("Валидируем, что уточка удалена через сервис методом String")
     public void validateResponseString(TestCaseRunner runner, String responseMessage) {
         runner.$(http()
                 .client(duckService)
@@ -30,6 +32,7 @@ public class DeleteClient extends DuckClient {
                 .body(responseMessage));
     }
 
+    @Step("Валидируем, что уточка удалена через сервис методом Payload")
     public void validateResponsePayload(TestCaseRunner runner, Object expectedPayload) {
         runner.$(http()
                 .client(duckService)
@@ -40,6 +43,7 @@ public class DeleteClient extends DuckClient {
                 .body(new ObjectMappingPayloadBuilder(expectedPayload, new ObjectMapper())));
     }
 
+    @Step("Валидируем, что уточка удалена через сервис методом Resources")
     public void validateResponseResources(TestCaseRunner runner, String expectedPayload) {
         runner.$(http()
                 .client(duckService)

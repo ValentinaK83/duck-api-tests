@@ -2,6 +2,10 @@ plugins {
     id 'java'
 }
 
+plugins {
+    id 'io.qameta.allure' version '2.9.6'
+}
+
 group = 'org.example'
 version = '1.0-SNAPSHOT'
 

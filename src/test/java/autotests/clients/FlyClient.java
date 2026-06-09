@@ -6,6 +6,7 @@ import com.consol.citrus.http.client.HttpClient;
 import com.consol.citrus.message.MessageType;
 import com.consol.citrus.message.builder.ObjectMappingPayloadBuilder;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import io.qameta.allure.Step;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.HttpStatus;
@@ -20,6 +21,7 @@ public class FlyClient extends DuckClient {
     @Autowired
     protected HttpClient duckService;
 
+    @Step("Даем команду лететь уточке через сервис")
     public void duckFly(TestCaseRunner runner, String duckId) {
         String path = "/api/duck/action/fly?id=" + duckId;
         runner.$(http()
@@ -30,6 +32,7 @@ public class FlyClient extends DuckClient {
                 .contentType(MediaType.APPLICATION_JSON_VALUE));
     }
 
+    @Step("Валидируем, что уточка полетела через сервис методом String")
     public void validateResponseString(TestCaseRunner runner, String responseMessage) {
         runner.$(http()
                 .client(duckService)
@@ -40,6 +43,7 @@ public class FlyClient extends DuckClient {
                 .body(responseMessage));
     }
 
+    @Step("Валидируем, что уточка полетела через сервис методом Payload")
     public void validateResponsePayload(TestCaseRunner runner, Object expectedPayload) {
         runner.$(http()
                 .client(duckService)
@@ -50,6 +54,7 @@ public class FlyClient extends DuckClient {
                 .body(new ObjectMappingPayloadBuilder(expectedPayload, new ObjectMapper())));
     }
 
+    @Step("Валидируем, что уточка полетела через сервис методом Resources")
     public void validateResponseResources(TestCaseRunner runner, String expectedPayload) {
         runner.$(http()
                 .client(duckService)

@@ -6,6 +6,7 @@ import com.consol.citrus.http.client.HttpClient;
 import com.consol.citrus.message.MessageType;
 import com.consol.citrus.message.builder.ObjectMappingPayloadBuilder;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import io.qameta.allure.Step;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.HttpStatus;
@@ -21,6 +22,7 @@ public class CreateClient extends DuckClient {
     @Autowired
     protected HttpClient duckService;
 
+    @Step("Валидируем, что уточка создана через сервис методом String")
     public void validateResponseString(TestCaseRunner runner, String duckId, String color, double height, String material, String sound, String wingsState) {
         String body = "{\n" +
                 "\"id\": \"" + duckId + "\",\n" +
@@ -40,6 +42,7 @@ public class CreateClient extends DuckClient {
                 .body(body));
     }
 
+    @Step("Валидируем, что уточка создана через сервис методом Payload")
     public void validateResponsePayload(TestCaseRunner runner, Object expectedPayload) {
         runner.$(http()
                 .client(duckService)
@@ -51,6 +54,7 @@ public class CreateClient extends DuckClient {
                 .body(new ObjectMappingPayloadBuilder(expectedPayload, new ObjectMapper())));
     }
 
+    @Step("Валидируем, что уточка создана через сервис методом Resources")
     public void validateResponseResources(TestCaseRunner runner, String expectedPayload) {
         runner.$(http()
                 .client(duckService)
@@ -58,7 +62,7 @@ public class CreateClient extends DuckClient {
                 .response(HttpStatus.OK)
                 .message()
                 .type(MessageType.JSON)
-                .extract(fromBody().expression("$.id", "duckId"))
+ //               .extract(fromBody().expression("$.id", "duckId"))
                 .body(new ClassPathResource(expectedPayload)));
     }
 }
