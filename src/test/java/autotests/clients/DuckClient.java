@@ -48,14 +48,14 @@ public class DuckClient extends TestNGCitrusSpringSupport {
                 .validate("wings_state", wingsState));
     }
 
-//    @Step("Валидируем, что уточка удалена из БД через БД")
-//    public void validateDeleteInDataBase(TestCaseRunner runner,
-//                                         String id) {
-//        String sqlQuery = "select id from duck where id = " + id;
-//        runner.$(query(testDb)
-//                .statement(sqlQuery)
-//                .validate());
-//    }
+    @Step("Валидируем, что уточка удалена из БД через БД")
+    public void validateDeleteInDataBase(TestCaseRunner runner,
+                                         String id) {
+        String sqlQuery = "select count(*) as quantity from duck where id = " + id;
+        runner.$(query(testDb)
+                .statement(sqlQuery)
+                .validate("quantity", "0"));
+    }
 
     @Step("Создаём уточку через сервис")
     public void createDuck(TestCaseRunner runner, Object userData) {

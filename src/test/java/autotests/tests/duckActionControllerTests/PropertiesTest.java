@@ -1,7 +1,6 @@
 package autotests.tests.duckActionControllerTests;
 
 import autotests.clients.PropertiesClient;
-import autotests.payloads.response.DuckPropertiesResponse;
 import com.consol.citrus.TestCaseRunner;
 import com.consol.citrus.annotations.CitrusResource;
 import com.consol.citrus.annotations.CitrusTest;

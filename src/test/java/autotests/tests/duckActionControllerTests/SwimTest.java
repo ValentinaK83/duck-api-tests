@@ -1,8 +1,6 @@
 package autotests.tests.duckActionControllerTests;
 
 import autotests.clients.SwimClient;
-import autotests.payloads.request.DuckProperties;
-import autotests.payloads.response.DuckMessageResponse;
 import com.consol.citrus.TestCaseRunner;
 import com.consol.citrus.annotations.CitrusResource;
 import com.consol.citrus.annotations.CitrusTest;
@@ -10,6 +8,8 @@ import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import org.testng.annotations.Optional;
 import org.testng.annotations.Test;
+
+import static com.consol.citrus.container.FinallySequence.Builder.doFinally;
 
 @Epic("Тесты на duck-action-controller")
 @Feature("Эндпоинт /api/duck/action/swim")
@@ -22,10 +22,11 @@ public class SwimTest extends SwimClient {
         String id = runner.variable("duckId", "4");
         String sqlInsert = "insert into duck (id, color, height, material, sound, wings_state)\n" +
                 "values (" + id + ", 'yellow', 0.03, 'rubber', 'quack', 'FIXED');";
+        runner.$(doFinally().actions(context ->
+                updateDatabase(runner, "delete from duck where id = ${duckId}")));
         updateDatabase(runner, sqlInsert);
         duckSwim(runner, id);
         validateResponseString(runner, "{\n" + " \"message\": \"Paws are not found ((((\"\n" + "}");
-        updateDatabase(runner, "delete from duck where id = ${duckId}");
     }
 
 
