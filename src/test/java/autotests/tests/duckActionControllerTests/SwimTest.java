@@ -1,6 +1,6 @@
 package autotests.tests.duckActionControllerTests;
 
-import autotests.clients.SwimClient;
+import autotests.clients.DuckClient;
 import com.consol.citrus.TestCaseRunner;
 import com.consol.citrus.annotations.CitrusResource;
 import com.consol.citrus.annotations.CitrusTest;
@@ -13,7 +13,7 @@ import static com.consol.citrus.container.FinallySequence.Builder.doFinally;
 
 @Epic("Тесты на duck-action-controller")
 @Feature("Эндпоинт /api/duck/action/swim")
-public class SwimTest extends SwimClient {
+public class SwimTest extends DuckClient {
 
     //    баг: уточка с существующим id не находится
     @Test(description = "Проверка того, что уточка с существующим id поплыла")
@@ -26,9 +26,8 @@ public class SwimTest extends SwimClient {
                 updateDatabase(runner, "delete from duck where id = ${duckId}")));
         updateDatabase(runner, sqlInsert);
         duckSwim(runner, id);
-        validateResponseString(runner, "{\n" + " \"message\": \"Paws are not found ((((\"\n" + "}");
+        validateResponseSwimString(runner, "responseMessage");
     }
-
 
     @Test(description = "Проверка того, что уточка с несуществующим id не поплыла")
     @CitrusTest
@@ -39,6 +38,6 @@ public class SwimTest extends SwimClient {
         updateDatabase(runner, sqlInsert);
         updateDatabase(runner, "delete from duck where id = ${duckId}");
         duckSwim(runner, "999");
-        validateResponseResources(runner, "swimTest/DuckMessageSwimResponse.json");
+        validateResponseSwimString(runner, "responseMessage");
     }
 }

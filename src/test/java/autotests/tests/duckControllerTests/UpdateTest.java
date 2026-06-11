@@ -1,7 +1,6 @@
 package autotests.tests.duckControllerTests;
 
-import autotests.clients.UpdateClient;
-import autotests.payloads.response.DuckMessageResponse;
+import autotests.clients.DuckClient;
 import com.consol.citrus.TestCaseRunner;
 import com.consol.citrus.annotations.CitrusResource;
 import com.consol.citrus.annotations.CitrusTest;
@@ -14,13 +13,11 @@ import static com.consol.citrus.container.FinallySequence.Builder.doFinally;
 
 @Epic("Тесты на duck-controller")
 @Feature("Эндпоинт /api/duck/update")
-public class UpdateTest extends UpdateClient {
+public class UpdateTest extends DuckClient {
 
     @Test(description = "Проверка возможности изменения цвета и высоты уточки")
     @CitrusTest
     public void successfulUpdateColorHeight(@Optional @CitrusResource TestCaseRunner runner) {
-        DuckMessageResponse expectedResponse = new DuckMessageResponse()
-                .message("Duck with id = ${duckId} is updated");
         String id = runner.variable("duckId", "7");
         String sqlInsert = "insert into duck (id, color, height, material, sound, wings_state)\n" +
                 "values (" + id + ", 'yellow', 0.03, 'rubber', 'quack', 'ACTIVE');";
@@ -28,7 +25,7 @@ public class UpdateTest extends UpdateClient {
                 updateDatabase(runner, "delete from duck where id = ${duckId}")));
         updateDatabase(runner, sqlInsert);
         duckUpdate(runner, id, "red", "1.2", "rubber", "quack", "ACTIVE");
-        validateResponsePayload(runner, expectedResponse);
+        validateResponseUpdateString(runner, "responseMessage");
         validateDataInDataBase(runner, id, "red", "1.2", "rubber", "quack", "ACTIVE");
     }
 
@@ -43,7 +40,7 @@ public class UpdateTest extends UpdateClient {
                 updateDatabase(runner, "delete from duck where id = ${duckId}")));
         updateDatabase(runner, sqlInsert);
         duckUpdate(runner, id, "blue", "0.03", "rubber", "meow", "FIXED");
-        validateResponseResources(runner, "updateTest/DuckMessageUpdateResponse.json");
+        validateResponseUpdateString(runner, "responseMessage");
         validateDataInDataBase(runner, id, "blue", "0.03", "rubber", "meow", "FIXED");
     }
 }

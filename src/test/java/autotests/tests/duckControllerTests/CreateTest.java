@@ -1,6 +1,6 @@
 package autotests.tests.duckControllerTests;
 
-import autotests.clients.CreateClient;
+import autotests.clients.DuckClient;
 import com.consol.citrus.TestCaseRunner;
 import com.consol.citrus.annotations.CitrusResource;
 import com.consol.citrus.annotations.CitrusTest;
@@ -13,7 +13,7 @@ import static com.consol.citrus.container.FinallySequence.Builder.doFinally;
 
 @Epic("Тесты на duck-controller")
 @Feature("Эндпоинт /api/duck/create")
-public class CreateTest extends CreateClient {
+public class CreateTest extends DuckClient {
 
     @Test(description = "Создание уточки с material = rubber")
     @CitrusTest
@@ -24,7 +24,6 @@ public class CreateTest extends CreateClient {
         runner.$(doFinally().actions(context ->
                 updateDatabase(runner, "delete from duck where id = ${duckId}")));
         updateDatabase(runner, sqlInsert);
-        //        validateResponseString(runner, duckId, "yellow", 0.03, "rubber", "quack", "FIXED");
         validateDataInDataBase(runner, id, "yellow", "0.03", "rubber", "quack", "FIXED");
     }
 
@@ -37,7 +36,6 @@ public class CreateTest extends CreateClient {
         runner.$(doFinally().actions(context ->
                 updateDatabase(runner, "delete from duck where id = ${duckId}")));
         updateDatabase(runner, sqlInsert);
-//        validateResponseResources(runner, "createTest/DuckPropertiesResponse.json");
         validateDataInDataBase(runner, id, "yellow", "0.03", "wood", "quack", "FIXED");
     }
 }

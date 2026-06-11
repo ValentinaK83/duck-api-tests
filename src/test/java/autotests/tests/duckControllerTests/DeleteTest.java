@@ -1,6 +1,6 @@
 package autotests.tests.duckControllerTests;
 
-import autotests.clients.DeleteClient;
+import autotests.clients.DuckClient;
 import com.consol.citrus.TestCaseRunner;
 import com.consol.citrus.annotations.CitrusResource;
 import com.consol.citrus.annotations.CitrusTest;
@@ -13,7 +13,7 @@ import static com.consol.citrus.container.FinallySequence.Builder.doFinally;
 
 @Epic("Тесты на duck-controller")
 @Feature("Эндпоинт /api/duck/delete")
-public class DeleteTest extends DeleteClient {
+public class DeleteTest extends DuckClient {
 
     @Test(description = "Проверка удаления уточки")
     @CitrusTest
@@ -25,7 +25,7 @@ public class DeleteTest extends DeleteClient {
                 updateDatabase(runner, "delete from duck where id = ${duckId}")));
         updateDatabase(runner, sqlInsert);
         duckDelete(runner, id);
-        validateResponseResources(runner, "deleteTest/DuckMessageDeleteResponse.json");
-        validateDeleteInDataBase(runner, id);
+        validateResponseDeleteString(runner, "responseMessage");
+        validateResponseDeleteInDataBase(runner, id);
     }
 }
