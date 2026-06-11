@@ -22,7 +22,7 @@ public class PropertiesTest extends DuckClient {
         validateResponsePropertiesResources(runner, "expectedPayload");
     }
 
-    //    Баг: при запросе характеристик уточки с четным id характеристики уточки не выводятся
+    //    Баг: при запросе характеристик уточки с материалом, отличным от "rubber", характеристики уточки не выводятся
     @Test(description = "Проверка того, что в БД есть уточка с четным id и материалом material = wood")
     @CitrusTest
     public void successfulPropertiesEvenIdMaterialWood(@Optional @CitrusResource TestCaseRunner runner) {
