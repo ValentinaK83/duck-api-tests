@@ -29,8 +29,6 @@ dependencies {
 
     testImplementation group: 'com.h2database', name: 'h2', version: '1.4.196'
     testImplementation group: 'com.consol.citrus', name: 'citrus-sql', version: '3.4.0'
-
-    implementation files('libs/duck-service-1.0.2.jar')
 }
 
 test {

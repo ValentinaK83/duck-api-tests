@@ -22,6 +22,29 @@ public class CreateClient extends DuckClient {
     @Autowired
     protected HttpClient duckService;
 
+    @Step("Создаём уточку через сервис")
+    public void createDuck(TestCaseRunner runner, Object userData) {
+        String path = "/api/duck/create";
+        runner.$(http()
+                .client(duckService)
+                .send()
+                .post(path)
+                .message()
+                .contentType(MediaType.APPLICATION_JSON_VALUE)
+                .type(MessageType.JSON)
+                .body(new ObjectMappingPayloadBuilder(userData, new ObjectMapper())));
+    }
+
+    public String getDuckId(TestCaseRunner runner) {
+        runner.$(http()
+                .client(duckService)
+                .receive()
+                .response()
+                .message()
+                .extract(fromBody().expression("$.id", "duckId")));
+        return "${duckId}";
+    }
+
     @Step("Валидируем, что уточка создана через сервис методом String")
     public void validateResponseString(TestCaseRunner runner, String duckId, String color, double height, String material, String sound, String wingsState) {
         String body = "{\n" +
@@ -62,7 +85,7 @@ public class CreateClient extends DuckClient {
                 .response(HttpStatus.OK)
                 .message()
                 .type(MessageType.JSON)
- //               .extract(fromBody().expression("$.id", "duckId"))
+                //               .extract(fromBody().expression("$.id", "duckId"))
                 .body(new ClassPathResource(expectedPayload)));
     }
 }

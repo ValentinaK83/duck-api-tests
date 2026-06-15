@@ -21,6 +21,17 @@ public class DeleteClient extends DuckClient {
     @Autowired
     protected HttpClient duckService;
 
+    @Step("Удаляем уточку через сервис")
+    public void duckDelete(TestCaseRunner runner, String duckId) {
+        String path = "/api/duck/delete?id=" + duckId;
+        runner.$(http()
+                .client(duckService)
+                .send()
+                .delete(path)
+                .message()
+                .contentType(MediaType.APPLICATION_JSON_VALUE));
+    }
+
     @Step("Валидируем, что уточка удалена через сервис методом String")
     public void validateResponseString(TestCaseRunner runner, String responseMessage) {
         runner.$(http()
