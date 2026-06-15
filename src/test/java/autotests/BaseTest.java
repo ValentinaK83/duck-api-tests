@@ -40,6 +40,17 @@ public class BaseTest extends TestNGCitrusSpringSupport {
                 .contentType(MediaType.APPLICATION_JSON_VALUE));
     }
 
+    @Step("Метод Create")
+    public void sendCreateMethod(TestCaseRunner runner, Object userData, String path, HttpClient httpClient) {
+        runner.$(http()
+                .client(httpClient)
+                .send()
+                .post(path)
+                .message()
+                .contentType(MediaType.APPLICATION_JSON_VALUE)
+                .body(new ObjectMappingPayloadBuilder(userData, new ObjectMapper())));
+    }
+
     @Step("Метод Delete")
     public void sendDeleteMethod(TestCaseRunner runner, String path, HttpClient httpClient) {
         runner.$(http()

@@ -9,6 +9,8 @@ import io.qameta.allure.Feature;
 import org.testng.annotations.Optional;
 import org.testng.annotations.Test;
 
+import static com.consol.citrus.container.FinallySequence.Builder.doFinally;
+
 @Epic("Тесты на duck-action-controller")
 @Feature("Эндпоинт /api/duck/action/quack")
 public class QuackTest extends DuckClient {
@@ -17,7 +19,13 @@ public class QuackTest extends DuckClient {
     @Test(description = "Проверка того, что уточка c нечётным id произносит корректный звук")
     @CitrusTest
     public void successfulQuackOddId(@Optional @CitrusResource TestCaseRunner runner) {
-        duckQuack(runner, "1", "2", "3");
+        String id = runner.variable("duckId", "3");
+        String sqlInsert = "insert into duck (id, color, height, material, sound, wings_state)\n" +
+                "values (" + id + ", 'yellow', 0.03, 'rubber', 'quack', 'ACTIVE');";
+        runner.$(doFinally().actions(context ->
+                updateDatabase(runner, "delete from duck where id = ${duckId}")));
+        updateDatabase(runner, sqlInsert);
+        duckQuack(runner, id, "2", "3");
         validateResponseQuackOddIdString(runner, "responseMessage");
     }
 
@@ -25,7 +33,13 @@ public class QuackTest extends DuckClient {
     @Test(description = "Проверка того, что уточка c чётным id произносит корректный звук")
     @CitrusTest
     public void successfulQuackEvenId(@Optional @CitrusResource TestCaseRunner runner) {
-        duckQuack(runner, "2", "3", "2");
+        String id = runner.variable("duckId", "4");
+        String sqlInsert = "insert into duck (id, color, height, material, sound, wings_state)\n" +
+                "values (" + id + ", 'yellow', 0.03, 'wood', 'quack', 'ACTIVE');";
+        runner.$(doFinally().actions(context ->
+                updateDatabase(runner, "delete from duck where id = ${duckId}")));
+        updateDatabase(runner, sqlInsert);
+        duckQuack(runner, id, "3", "2");
         validateResponseQuackEvenIdString(runner, "responseMessage");
     }
 }

@@ -3,15 +3,16 @@ package autotests.clients;
 import autotests.BaseTest;
 import autotests.payloads.response.DuckMessageResponse;
 import com.consol.citrus.TestCaseRunner;
+import com.consol.citrus.http.client.HttpClient;
 import com.consol.citrus.message.MessageType;
 import com.consol.citrus.message.builder.ObjectMappingPayloadBuilder;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.qameta.allure.Step;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 
 import static com.consol.citrus.actions.ExecuteSQLQueryAction.Builder.query;
 import static com.consol.citrus.http.actions.HttpActionBuilder.http;
+import static com.consol.citrus.validation.DelegatingPayloadVariableExtractor.Builder.fromBody;
 
 public class DuckClient extends BaseTest {
 
@@ -42,6 +43,25 @@ public class DuckClient extends BaseTest {
     public void duckQuack(TestCaseRunner runner, String duckId, String repetitionCount, String soundCount) {
         String path = "/api/duck/action/quack?id=" + duckId + "&repetitionCount=" + repetitionCount + "&soundCount=" + soundCount;
         sendGetMethod(runner, path, duckService);
+    }
+
+    // Сreate
+    @Step("Создаём уточку через сервис")
+    public void createDuck(TestCaseRunner runner, Object userData) {
+        String path = "/api/duck/create";
+        sendCreateMethod(runner, userData, path, duckService);
+    }
+
+    // getDuckId
+    @Step("Метод getDuckId")
+    public String getDuckId(TestCaseRunner runner) {
+        runner.$(http()
+                .client(duckService)
+                .receive()
+                .response()
+                .message()
+                .extract(fromBody().expression("$.id", "duckId")));
+        return "${duckId}";
     }
 
     // Delete
@@ -83,6 +103,18 @@ public class DuckClient extends BaseTest {
         validateResponsePayloadGeneralMethod(runner, HttpStatus.OK, duckService, expectedResponse);
     }
 
+    // PropertiesParameter - параметризованный тест
+    @Step("Валидируем параметризованный тест")
+    public void validateResponsePropertiesParameterPayload(TestCaseRunner runner, HttpStatus status, HttpClient httpClient, Object expectedPayload) {
+        runner.$(http()
+                .client(httpClient)
+                .receive()
+                .response(status)
+                .message()
+                .type(MessageType.JSON)
+                .body(new ObjectMappingPayloadBuilder(expectedPayload, new ObjectMapper())));
+    }
+
     // Properties - уточка с нечетным id
     @Step("Валидируем, что в БД есть уточка с нечетным id и материалом material = rubber через сервис методом Resources")
     public void validateResponsePropertiesResources(TestCaseRunner runner, String expectedPayload) {
@@ -115,6 +147,18 @@ public class DuckClient extends BaseTest {
     public void validateResponseSwimString(TestCaseRunner runner, String textReceive) {
         String responseMessage = "{\n" + " \"message\": \"Paws are not found ((((\"\n" + "}";
         validateResponseStringGeneralMethod(runner, HttpStatus.NOT_FOUND, duckService, responseMessage);
+    }
+
+    // Create с material = rubber
+    @Step("Валидируем, что уточка с material = rubber создана через сервис методом Resources")
+    public void validateResponseCreateRubberResources(TestCaseRunner runner, String expectedPayload) {
+        validateResponseResourcesGeneralMethod(runner, HttpStatus.OK, duckService, "createTest/DuckCreateRubberResponse.json");
+    }
+
+    // Create с material = wood
+    @Step("Валидируем, что уточка с material = wood создана через сервис методом Resources")
+    public void validateResponseCreateWoodResources(TestCaseRunner runner, String expectedPayload) {
+        validateResponseResourcesGeneralMethod(runner, HttpStatus.OK, duckService, "createTest/DuckCreateWoodResponse.json");
     }
 
     // Delete

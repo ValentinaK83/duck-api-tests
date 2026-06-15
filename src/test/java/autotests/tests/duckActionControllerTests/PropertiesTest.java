@@ -9,6 +9,8 @@ import io.qameta.allure.Feature;
 import org.testng.annotations.Optional;
 import org.testng.annotations.Test;
 
+import static com.consol.citrus.container.FinallySequence.Builder.doFinally;
+
 @Epic("Тесты на duck-action-controller")
 @Feature("Эндпоинт /api/duck/action/properties")
 public class PropertiesTest extends DuckClient {
@@ -18,7 +20,13 @@ public class PropertiesTest extends DuckClient {
     @Test(description = "Проверка того, что в БД есть уточка с нечетным id и материалом material = rubber")
     @CitrusTest
     public void successfulPropertiesOddIdMaterialRubber(@Optional @CitrusResource TestCaseRunner runner) {
-        duckProperties(runner, "1");
+        String id = runner.variable("duckId", "3");
+        String sqlInsert = "insert into duck (id, color, height, material, sound, wings_state)\n" +
+                "values (" + id + ", 'yellow', 0.03, 'rubber', 'quack', 'ACTIVE');";
+        runner.$(doFinally().actions(context ->
+                updateDatabase(runner, "delete from duck where id = ${duckId}")));
+        updateDatabase(runner, sqlInsert);
+        duckProperties(runner, id);
         validateResponsePropertiesResources(runner, "expectedPayload");
     }
 
@@ -26,7 +34,13 @@ public class PropertiesTest extends DuckClient {
     @Test(description = "Проверка того, что в БД есть уточка с четным id и материалом material = wood")
     @CitrusTest
     public void successfulPropertiesEvenIdMaterialWood(@Optional @CitrusResource TestCaseRunner runner) {
-        duckProperties(runner, "2");
+        String id = runner.variable("duckId", "4");
+        String sqlInsert = "insert into duck (id, color, height, material, sound, wings_state)\n" +
+                "values (" + id + ", 'yellow', 0.03, 'wood', 'quack', 'ACTIVE');";
+        runner.$(doFinally().actions(context ->
+                updateDatabase(runner, "delete from duck where id = ${duckId}")));
+        updateDatabase(runner, sqlInsert);
+        duckProperties(runner, id);
         validateResponsePropertiesString(runner, "responseMessage");
     }
 }
