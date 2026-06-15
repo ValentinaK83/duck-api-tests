@@ -1,10 +1,10 @@
 package autotests.tests.duckActionControllerTests;
 
 import autotests.clients.PropertiesClient;
-import autotests.payloads.response.DuckPropertiesResponse;
 import com.consol.citrus.TestCaseRunner;
 import com.consol.citrus.annotations.CitrusResource;
 import com.consol.citrus.annotations.CitrusTest;
+import org.springframework.http.HttpStatus;
 import org.testng.annotations.Optional;
 import org.testng.annotations.Test;
 
@@ -22,21 +22,21 @@ public class PropertiesTest extends PropertiesClient {
 //                .sound("quack")
 //                .wingsState("ACTIVE");
         duckProperties(runner, "1");
-//        validateResponseString(runner, "{\n" +
+//        validateResponseString(runner, HttpStatus.OK, "{\n" +
 //                "\"color\": \"" + "yellow" + "\",\n" +
 //                "\"height\": " + 3.0 + ",\n" + // должно быть: 0.03
 //                "\"material\": \"" + "rubber" + "\",\n" +
 //                "\"sound\": \"" + "quack" + "\",\n" +
 //                "\"wingsState\": \"" + "ACTIVE" + "\"\n" + "}");
-//        validateResponsePayload(runner, expectedResponse);
-        validateResponseResources(runner, "propertiesTest/DuckPropertiesResponse.json");
+//        validateResponsePayload(runner, HttpStatus.OK, expectedResponse);
+        validateResponseResources(runner, HttpStatus.OK, "propertiesTest/DuckPropertiesResponse.json");
     }
 
     //    Баг: при запросе характеристик уточки с четным id характеристики уточки не выводятся
-    @Test(description = "Проверка того, что в БД есть уточка с четным id и материалом material = wood")
+    @Test(description = "Проверка того, что в БД есть уточка с четным id и material = wood")
     @CitrusTest
     public void successfulPropertiesEvenIdMaterialWood(@Optional @CitrusResource TestCaseRunner runner) {
         duckProperties(runner, "2");
-        validateResponseString(runner, "{" + "}");
+        validateResponseString(runner, HttpStatus.OK, "{" + "}");
     }
 }

@@ -6,6 +6,7 @@ import autotests.payloads.response.DuckMessageResponse;
 import com.consol.citrus.TestCaseRunner;
 import com.consol.citrus.annotations.CitrusResource;
 import com.consol.citrus.annotations.CitrusTest;
+import org.springframework.http.HttpStatus;
 import org.testng.annotations.Optional;
 import org.testng.annotations.Test;
 
@@ -26,8 +27,8 @@ public class SwimTest extends SwimClient {
         createDuck(runner, properties);
         String id = getDuckId(runner);
         duckSwim(runner, id);
-//        validateResponseString(runner, "{\n" + " \"message\": \"Paws are not found ((((\"\n" + "}");
-        validateResponsePayload(runner, expectedResponse);
+//        validateResponseString(runner, HttpStatus.NOT_FOUND, "{\n" + " \"message\": \"Paws are not found ((((\"\n" + "}");
+        validateResponsePayload(runner, HttpStatus.NOT_FOUND, expectedResponse);
         duckDelete(runner, id);
     }
 
@@ -38,8 +39,8 @@ public class SwimTest extends SwimClient {
 //        DuckMessageResponse expectedResponse = new DuckMessageResponse()
 //                .message("Paws are not found ((((");
         duckSwim(runner, "9999");
-//        validateResponseString(runner, "{\n" + " \"message\": \"Paws are not found ((((\"\n" + "}");
-//        validateResponsePayload(runner, expectedResponse);
-        validateResponseResources(runner, "swimTest/DuckMessageSwimResponse.json");
+//        validateResponseString(runner, HttpStatus.NOT_FOUND, "{\n" + " \"message\": \"Paws are not found ((((\"\n" + "}");
+//        validateResponsePayload(runner, HttpStatus.NOT_FOUND, expectedResponse);
+        validateResponseResources(runner, HttpStatus.NOT_FOUND, "swimTest/DuckMessageSwimResponse.json");
     }
 }

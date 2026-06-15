@@ -8,6 +8,8 @@ import com.consol.citrus.message.builder.ObjectMappingPayloadBuilder;
 import com.consol.citrus.testng.spring.TestNGCitrusSpringSupport;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ContextConfiguration;
 
@@ -39,6 +41,36 @@ public class DuckClient extends TestNGCitrusSpringSupport {
                 .message()
                 .extract(fromBody().expression("$.id", "duckId")));
         return "${duckId}";
+    }
+
+    public void validateResponseString(TestCaseRunner runner, HttpStatus status, String responseMessage) {
+        runner.$(http()
+                .client(duckService)
+                .receive()
+                .response(status)
+                .message()
+                .contentType(MediaType.APPLICATION_JSON_VALUE)
+                .body(responseMessage));
+    }
+
+    public void validateResponsePayload(TestCaseRunner runner, HttpStatus status, Object expectedPayload) {
+        runner.$(http()
+                .client(duckService)
+                .receive()
+                .response(status)
+                .message()
+                .type(MessageType.JSON)
+                .body(new ObjectMappingPayloadBuilder(expectedPayload, new ObjectMapper())));
+    }
+
+    public void validateResponseResources(TestCaseRunner runner, HttpStatus status, String expectedPayload) {
+        runner.$(http()
+                .client(duckService)
+                .receive()
+                .response(status)
+                .message()
+                .type(MessageType.JSON)
+                .body(new ClassPathResource(expectedPayload)));
     }
 
     public void duckDelete(TestCaseRunner runner, String duckId) {

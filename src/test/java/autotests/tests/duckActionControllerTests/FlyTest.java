@@ -6,6 +6,7 @@ import autotests.payloads.response.DuckMessageResponse;
 import com.consol.citrus.TestCaseRunner;
 import com.consol.citrus.annotations.CitrusResource;
 import com.consol.citrus.annotations.CitrusTest;
+import org.springframework.http.HttpStatus;
 import org.testng.annotations.Optional;
 import org.testng.annotations.Test;
 
@@ -26,8 +27,8 @@ public class FlyTest extends FlyClient {
         createDuck(runner, properties);
         String id = getDuckId(runner);
         duckFly(runner, id);
-        validateResponseString(runner, "{\n" + " \"message\": \"I am flying :)\"\n" + "}");
-//        validateResponsePayload(runner, expectedResponse);
+        validateResponseString(runner, HttpStatus.OK, "{\n" + " \"message\": \"I am flying :)\"\n" + "}");
+//        validateResponsePayload(runner, HttpStatus.OK, expectedResponse);
         duckDelete(runner, id);
     }
 
@@ -46,8 +47,8 @@ public class FlyTest extends FlyClient {
         createDuck(runner, properties);
         String id = getDuckId(runner);
         duckFly(runner, id);
-//        validateResponseString(runner, "{\n" + " \"message\": \"I can not fly :C\"\n" + "}");
-        validateResponsePayload(runner, expectedResponse);
+//        validateResponseString(runner, HttpStatus.OK, "{\n" + " \"message\": \"I can not fly :C\"\n" + "}");
+        validateResponsePayload(runner, HttpStatus.OK, expectedResponse);
         duckDelete(runner, id);
     }
 
@@ -66,9 +67,9 @@ public class FlyTest extends FlyClient {
         createDuck(runner, properties);
         String id = getDuckId(runner);
         duckFly(runner, id);
-//        validateResponseString(runner, "{\n" + " \"message\": \"Wings are not detected :(\"\n" + "}");
-//        validateResponsePayload(runner, expectedResponse);
-        validateResponseResources(runner, "flyTest/DuckMessageFlyResponse.json");
+//        validateResponseString(runner, HttpStatus.OK, "{\n" + " \"message\": \"Wings are not detected :(\"\n" + "}");
+//        validateResponsePayload(runner, HttpStatus.OK, expectedResponse);
+        validateResponseResources(runner, HttpStatus.OK, "flyTest/DuckMessageFlyResponse.json");
         duckDelete(runner, id);
     }
 }

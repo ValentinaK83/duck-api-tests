@@ -1,15 +1,16 @@
 package autotests.tests.duckControllerTests;
 
-import autotests.clients.DeleteClient;
+import autotests.clients.DuckClient;
 import autotests.payloads.request.DuckProperties;
 import autotests.payloads.response.DuckMessageResponse;
 import com.consol.citrus.TestCaseRunner;
 import com.consol.citrus.annotations.CitrusResource;
 import com.consol.citrus.annotations.CitrusTest;
+import org.springframework.http.HttpStatus;
 import org.testng.annotations.Optional;
 import org.testng.annotations.Test;
 
-public class DeleteTest extends DeleteClient {
+public class DeleteTest extends DuckClient {
 
     @Test(description = "Проверка удаления уточки")
     @CitrusTest
@@ -25,8 +26,8 @@ public class DeleteTest extends DeleteClient {
         createDuck(runner, properties);
         String id = getDuckId(runner);
         duckDelete(runner, id);
-//        validateResponseString(runner, "{\n" + " \"message\": \"Duck is deleted\"\n" + "}");
-        validateResponsePayload(runner, expectedResponse);
-//        validateResponseResources(runner, "deleteTest/DuckMessageDeleteResponse.json");
+//        validateResponseString(runner, HttpStatus.OK, "{\n" + " \"message\": \"Duck is deleted\"\n" + "}");
+        validateResponsePayload(runner, HttpStatus.OK, expectedResponse);
+//        validateResponseResources(runner, HttpStatus.OK, "deleteTest/DuckMessageDeleteResponse.json");
     }
 }

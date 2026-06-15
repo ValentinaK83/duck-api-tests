@@ -2,7 +2,6 @@ package autotests.tests.duckControllerTests;
 
 import autotests.clients.CreateClient;
 import autotests.payloads.request.DuckProperties;
-import autotests.payloads.response.DuckPropertiesResponse;
 import com.consol.citrus.TestCaseRunner;
 import com.consol.citrus.annotations.CitrusResource;
 import com.consol.citrus.annotations.CitrusTest;
@@ -29,8 +28,8 @@ public class CreateTest extends CreateClient {
 //                .sound("quack")
 //                .wingsState("FIXED");
         createDuck(runner, properties);
-        validateResponseString(runner, "@isNumber()@", "yellow", 0.03, "rubber", "quack", "FIXED");
-//        validateResponsePayload(runner, expectedResponse);
+        validateResponseCreateString(runner, "@isNumber()@", "yellow", 0.03, "rubber", "quack", "FIXED");
+//        validateResponseCreatePayload(runner, expectedResponse);
         duckDelete(runner, "${duckId}");
     }
 
@@ -51,9 +50,9 @@ public class CreateTest extends CreateClient {
 //                .sound("quack")
 //                .wingsState("FIXED");
         createDuck(runner, properties);
-//        validateResponseString(runner, "@isNumber()@", "yellow", 0.03, "wood", "quack", "FIXED");
-//        validateResponsePayload(runner, expectedResponse);
-        validateResponseResources(runner, "createTest/DuckPropertiesResponse.json");
+//        validateResponseCreateString(runner, "@isNumber()@", "yellow", 0.03, "wood", "quack", "FIXED");
+//        validateResponseCreatePayload(runner, expectedResponse);
+        validateResponseCreateResources(runner, "createTest/DuckPropertiesResponse.json");
         duckDelete(runner, "${duckId}");
     }
 }

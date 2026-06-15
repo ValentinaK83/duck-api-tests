@@ -6,6 +6,7 @@ import autotests.payloads.response.DuckMessageResponse;
 import com.consol.citrus.TestCaseRunner;
 import com.consol.citrus.annotations.CitrusResource;
 import com.consol.citrus.annotations.CitrusTest;
+import org.springframework.http.HttpStatus;
 import org.testng.annotations.Optional;
 import org.testng.annotations.Test;
 
@@ -25,9 +26,9 @@ public class UpdateTest extends UpdateClient {
         createDuck(runner, properties);
         String id = getDuckId(runner);
         duckUpdate(runner, id, "red", "1.2", "rubber", "quack", "ACTIVE");
-//        validateResponseString(runner, "{\n" + " \"message\": \"Duck with id = ${duckId} is updated\"\n" + "}");
-        validateResponsePayload(runner, expectedResponse);
-//        validateResponseResources(runner, "updateTest/DuckMessageUpdateResponse.json");
+//        validateResponseString(runner, HttpStatus.OK, "{\n" + " \"message\": \"Duck with id = ${duckId} is updated\"\n" + "}");
+        validateResponsePayload(runner, HttpStatus.OK, expectedResponse);
+//        validateResponseResources(runner, HttpStatus.OK, "updateTest/DuckMessageUpdateResponse.json");
         duckDelete(runner, id);
     }
 
@@ -46,9 +47,9 @@ public class UpdateTest extends UpdateClient {
         createDuck(runner, properties);
         String id = getDuckId(runner);
         duckUpdate(runner, id, "blue", "0.03", "rubber", "meow", "FIXED");
-//        validateResponseString(runner, "{\n" + " \"message\": \"Duck with id = ${duckId} is updated\"\n" + "}");
-//        validateResponsePayload(runner, expectedResponse);
-        validateResponseResources(runner, "updateTest/DuckMessageUpdateResponse.json");
+//        validateResponseString(runner, HttpStatus.OK, "{\n" + " \"message\": \"Duck with id = ${duckId} is updated\"\n" + "}");
+//        validateResponsePayload(runner, HttpStatus.OK, expectedResponse);
+        validateResponseResources(runner, HttpStatus.OK, "updateTest/DuckMessageUpdateResponse.json");
         duckDelete(runner, id);
     }
 }
