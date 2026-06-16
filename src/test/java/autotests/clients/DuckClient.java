@@ -9,6 +9,7 @@ import com.consol.citrus.message.builder.ObjectMappingPayloadBuilder;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.qameta.allure.Step;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 
 import static com.consol.citrus.actions.ExecuteSQLQueryAction.Builder.query;
 import static com.consol.citrus.http.actions.HttpActionBuilder.http;
@@ -149,16 +150,25 @@ public class DuckClient extends BaseTest {
         validateResponseStringGeneralMethod(runner, HttpStatus.NOT_FOUND, duckService, responseMessage);
     }
 
-    // Create с material = rubber
-    @Step("Валидируем, что уточка с material = rubber создана через сервис методом Resources")
-    public void validateResponseCreateRubberResources(TestCaseRunner runner, String expectedPayload) {
-        validateResponseResourcesGeneralMethod(runner, HttpStatus.OK, duckService, "createTest/DuckCreateRubberResponse.json");
-    }
-
-    // Create с material = wood
-    @Step("Валидируем, что уточка с material = wood создана через сервис методом Resources")
-    public void validateResponseCreateWoodResources(TestCaseRunner runner, String expectedPayload) {
-        validateResponseResourcesGeneralMethod(runner, HttpStatus.OK, duckService, "createTest/DuckCreateWoodResponse.json");
+    // Create
+    @Step("Валидируем, что уточка создана через сервис методом String")
+    public void validateResponseCreateString(TestCaseRunner runner, String duckId, String color, double height, String material, String sound, String wingsState) {
+        String body = "{\n" +
+                "\"id\": \"" + duckId + "\",\n" +
+                "\"color\": \"" + color + "\",\n" +
+                "\"height\": " + height + ",\n" +
+                "\"material\": \"" + material + "\",\n" +
+                "\"sound\": \"" + sound + "\",\n" +
+                "\"wingsState\": \"" + wingsState + "\"\n" + "}";
+        runner.$(http()
+                .client(duckService)
+                .receive()
+                .response(HttpStatus.OK)
+                .message()
+                .contentType(MediaType.APPLICATION_JSON_VALUE)
+                .type(MessageType.JSON)
+                .extract(fromBody().expression("$.id", "duckId"))
+                .body(body));
     }
 
     // Delete

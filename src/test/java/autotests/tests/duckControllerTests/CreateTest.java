@@ -28,7 +28,7 @@ public class CreateTest extends DuckClient {
         runner.$(doFinally().actions(context ->
                 updateDatabase(runner, "delete from duck where id = ${duckId}")));
         createDuck(runner, properties);
-        validateResponseCreateRubberResources(runner, "expectedPayload");
+        validateResponseCreateString(runner, "@isNumber()@", "yellow", 0.03, "rubber", "quack", "FIXED");
         validateDataInDataBase(runner, "${duckId}", "yellow", "0.03", "rubber", "quack", "FIXED");
     }
 
@@ -44,7 +44,7 @@ public class CreateTest extends DuckClient {
         runner.$(doFinally().actions(context ->
                 updateDatabase(runner, "delete from duck where id = ${duckId}")));
         createDuck(runner, properties);
-        validateResponseCreateWoodResources(runner, "expectedPayload");
+        validateResponseCreateString(runner, "@isNumber()@", "yellow", 0.03, "wood", "quack", "FIXED");
         validateDataInDataBase(runner, "${duckId}", "yellow", "0.03", "wood", "quack", "FIXED");
     }
 }
